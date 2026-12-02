@@ -54,7 +54,7 @@ flowchart TB
 
   Start ---> Input1
   Input1 ---> Input2
-  Input2 ---> CabangC
+  Input2 ---> Proses1 ---> CabangC
   CabangC -- true --> ProsesC ---> OutputC ---> Stop
   CabangC -- false --> CabangF
   CabangF -- true --> ProsesF ---> OutputF ---> Stop
