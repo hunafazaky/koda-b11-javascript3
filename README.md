@@ -11,10 +11,10 @@ flowchart TB
   Input2@{ shape: lean-r, label: satuan}
   Proses1@{ shape: rect, label: konversi = null}
 
-  Cabang1@{ shape: diam, label: satuan == "C"}
-  Cabang2@{ shape: diam, label: satuan == "F"}
-  Cabang3@{ shape: diam, label: satuan == "R"}
-  Cabang4@{ shape: diam, label: satuan == "K"}
+  CabangC@{ shape: diam, label: satuan == "C"}
+  CabangF@{ shape: diam, label: satuan == "F"}
+  CabangR@{ shape: diam, label: satuan == "R"}
+  CabangK@{ shape: diam, label: satuan == "K"}
 
   ProsesC@{ shape: rect, label: "
   konversi = {
@@ -55,13 +55,13 @@ flowchart TB
   Start ---> Input1
   Input1 ---> Input2
   Input2 ---> CabangC
-  CabangC -- true --> OutputC ---> Stop
+  CabangC -- true --> ProsesC ---> OutputC ---> Stop
   CabangC -- false --> CabangF
-  CabangF -- true --> OutputF ---> Stop
+  CabangF -- true --> ProsesF ---> OutputF ---> Stop
   CabangF -- false --> CabangR
-  CabangR -- true --> OutputR ---> Stop
+  CabangR -- true --> ProsesR ---> OutputR ---> Stop
   CabangR -- false --> CabangK
-  CabangK -- true --> OutputK ---> Stop
+  CabangK -- true --> ProsesK ---> OutputK ---> Stop
   CabangK -- false --> OutputX
   OutputX ---> Stop 
 
