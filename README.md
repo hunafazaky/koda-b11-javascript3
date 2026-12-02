@@ -31,7 +31,7 @@ flowchart TB
     kelvin: celcius + 273.15,
   }"}
 
-  OutputK@{ shape: lean-r, label: celcius °C === konversi.fahrenheit °F === konversi.reamur °R === konversi.kelvin K}
+  OutputK@{ shape: lean-r, label: celcius °C == konversi.fahrenheit °F == konversi.reamur °R == konversi.kelvin K}
   OutputX@{ shape: lean-r, label: Kode suhu tidak ditemukan. Konversi tidak dapat dilakukan.}
 
   Stop@{shape: dbl-circ, label: Stop}
