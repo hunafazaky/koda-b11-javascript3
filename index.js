@@ -6,18 +6,23 @@ const satuan = "R"
 let celcius = 0
 let validasi = true
 
-if (satuan !== "C") {
-  if (satuan === "R") {
+switch (satuan) {
+  case "C":
+    celcius = suhu
+    break;
+  case "R":
     celcius = suhu * 5/4
-  } else if (satuan === "F") {
+    break;
+  case "F":
     celcius = (suhu - 32) * 5/9
-  } else if (satuan === "K") {
+    break;
+  case "K":
     celcius = suhu - 273.15
-  } else {
+    break;
+
+  default:
     validasi = false
-  }
-} else {
-  celcius = suhu
+    break;
 }
 
 if (validasi === true) {

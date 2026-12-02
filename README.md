@@ -12,13 +12,13 @@ flowchart TB
   Proses1@{ shape: rect, label: celcius = 0} 
   Proses2@{ shape: rect, label: validasi = true}
 
-  Cabang1@{ shape: diam, label: satuan != "C"}
+  CabangC@{ shape: diam, label: satuan == "C"}
   CabangR@{ shape: diam, label: satuan == "R"}
   CabangF@{ shape: diam, label: satuan == "F"}
   CabangK@{ shape: diam, label: satuan == "K"}
   CabangResult@{ shape: diam, label: validasi == true}
-
-  Celcius1@{ shape: rect, label: celcius = suhu}
+ 
+  CelciusC@{ shape: rect, label: celcius = suhu}
   CelciusR@{ shape: rect, label: celcius = suhu * 5/4}
   CelciusF@{ shape: rect, label: celcius = (suhu - 32) * 5/9}
   CelciusK@{ shape: rect, label: celcius = suhu - 273.15}
@@ -39,10 +39,10 @@ flowchart TB
   Start ---> Input1
   Input1 ---> Input2
   Input2 ---> Proses1 ---> Proses2
-  Proses2 ---> Cabang1
   
-  Cabang1 -- true --> CabangR
-  Cabang1 -- false --> Celcius1
+  Proses2 ---> CabangC
+  CabangC -- true --> CelciusC
+  CabangC -- false --> CabangR
   CabangR -- true --> CelciusR
   CabangR -- false --> CabangF 
   CabangF -- true --> CelciusF
@@ -50,7 +50,7 @@ flowchart TB
   CabangK -- true --> CelciusK
   CabangK -- false --> ProsesX
   ProsesX ---> CabangResult
-  Celcius1 ---> CabangResult
+  CelciusC ---> CabangResult
   CelciusR ---> CabangResult
   CelciusF ---> CabangResult
   CelciusK ---> CabangResult
