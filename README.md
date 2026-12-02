@@ -1,24 +1,68 @@
 # Flowchart
 
-## Konversi Suhu dari Celcius ke Reamur, Kelvin, atau Fahrenheit
+## Konversi Suhu dari Celcius ke Fahrenheit, Reamur, dan Kelvin
 
 ```mermaid
 
 %%{init: {'flowchart': {'wrappingWidth': 400}}}%%
 flowchart TB
   Start@{ shape: circle, label: Start}
-  Input1@{ shape: lean-r, label: celcius}
-  ProsesX@{ shape: rect, label: "konversi =  {<br>fahrenheit: (celcius * 9/5) + 32,<br>reamur: celcius * 4/5,<br>kelvin: celcius + 273.15<br>}"}
-  Output1@{ shape: lean-r, label: "celcius °C = konversi.fahrenheit °F"}
-  Output2@{ shape: lean-r, label: "celcius °C = konversi.reamur °R"}
-  Output3@{ shape: lean-r, label: "celcius °C = konversi.kelvin K"}
+  Input1@{ shape: lean-r, label: suhu}
+  Input2@{ shape: lean-r, label: satuan}
+  Proses1@{ shape: rect, label: konversi = null}
+
+  Cabang1@{ shape: diam, label: satuan == "C"}
+  Cabang2@{ shape: diam, label: satuan == "F"}
+  Cabang3@{ shape: diam, label: satuan == "R"}
+  Cabang4@{ shape: diam, label: satuan == "K"}
+
+  ProsesC@{ shape: rect, label: "
+  konversi = {
+    fahrenheit: (suhu * 9/5) + 32,
+    reamur: suhu * 4/5,
+    kelvin: suhu + 273.15,
+  }"}
+
+  ProsesF@{ shape: rect, label: "
+  konversi = {
+    celcius: (suhu - 32) * 5/9,
+    reamur: (suhu - 32) * 4/9,
+    kelvin: (suhu - 32) + 273.15,
+  }"}
+  
+  ProsesR@{ shape: rect, label: "
+  konversi = {
+    celcius: suhu * 5/4,
+    fahrenheit: (suhu * 9/4) + 32,
+    kelvin: (suhu * 5/4) + 273.15,
+  }"}
+  
+  ProsesK@{ shape: rect, label: "
+  konversi = {
+    celcius: suhu - 273.15,
+    fahrenheit: 9/5 * (suhu - 273.15) + 32,
+    reamur: 4/5 * (suhu - 273.15),
+  }"}
+
+  OutputC@{ shape: lean-r, label: suhu °C = konversi.fahrenheit °F / konversi.reamur °R / konversi.kelvin K}
+  OutputF@{ shape: lean-r, label: suhu °F = konversi.celcius °C / konversi.reamur °R / konversi.kelvin K}
+  OutputR@{ shape: lean-r, label: suhu °R = konversi.celcius °C / konversi.fahrenheit °F / konversi.kelvin K}
+  OutputK@{ shape: lean-r, label: suhu K = konversi.celcius °C / konversi.fahrenheit °F / konversi.reamur °R}
+  OutputX@{ shape: lean-r, label: Kode suhu tidak ditemukan. Konversi tidak dapat dilakukan.}
+
   Stop@{shape: dbl-circ, label: Stop}
 
   Start ---> Input1
-  Input1 ---> ProsesX
-  ProsesX ---> Output1
-  Output1 ---> Output2
-  Output2 ---> Output3
-  Output3 ---> Stop
+  Input1 ---> Input2
+  Input2 ---> CabangC
+  CabangC -- true --> OutputC ---> Stop
+  CabangC -- false --> CabangF
+  CabangF -- true --> OutputF ---> Stop
+  CabangF -- false --> CabangR
+  CabangR -- true --> OutputR ---> Stop
+  CabangR -- false --> CabangK
+  CabangK -- true --> OutputK ---> Stop
+  CabangK -- false --> OutputX
+  OutputX ---> Stop 
 
 ```
