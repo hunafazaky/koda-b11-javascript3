@@ -48,13 +48,13 @@ flowchart TB
   CabangF -- true --> CelciusF
   CabangF -- false --> CabangK 
   CabangK -- true --> CelciusK
-  cabangK -- false --> ProsesX
-  Celcius1 ---> ProsesC
-  CelciusR ---> ProsesC
-  CelciusF ---> ProsesC
-  CelciusK ---> ProsesC
-  ProsesC ---> CabangResult
-  CabangResult -- true --> OutputK ---> Stop
+  CabangK -- false --> ProsesX
+  ProsesX ---> CabangResult
+  Celcius1 ---> CabangResult
+  CelciusR ---> CabangResult
+  CelciusF ---> CabangResult
+  CelciusK ---> CabangResult
+  CabangResult -- true --> ProsesC ---> OutputK ---> Stop
   CabangResult -- false --> OutputX ---> Stop
   
 
