@@ -1,7 +1,7 @@
-// konversi suhu celcius menggunakan array dan objek fahrenheit, reamur, kelvin
+// konversi suhu menggunakan objek
 
 const suhu = 100
-const satuan = "RE"
+const satuan = "R"
 
 let celcius = 0
 let validasi = true
@@ -26,7 +26,7 @@ if (validasi === true) {
     fahrenheit: (celcius * 9/5) + 32,
     kelvin: celcius + 273.15,
   }
-  console.log(`${celcius} °C === ${konversi.fahrenheit} °F === ${konversi.reamur} °R === ${konversi.kelvin} K`)
+  console.log(`${celcius} °C == ${konversi.fahrenheit} °F == ${konversi.reamur} °R == ${konversi.kelvin} K`)
 } else {
   console.log("Kode suhu tidak ditemukan. Konversi tidak dapat dilakukan.");
 }
